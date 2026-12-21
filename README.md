@@ -4,7 +4,7 @@
 
 A complete Lean 4 / Mathlib proof of two theorems of T. D. Parsons (1975) on the Ramsey number
 $f(n) = R(C_4, K_{1,n})$, the subject of [Erdős problem #552](https://www.erdosproblems.com/552):
-$f(n) \le n + \lceil\sqrt n\,\rceil + 1$ for every $n \ge 2$, and $f(q^2) = q^2 + q + 1$ for every
+$f(n) \le n + \lceil\sqrt n\thinspace \rceil + 1$ for every $n \ge 2$, and $f(q^2) = q^2 + q + 1$ for every
 prime power $q$. The second theorem is joint with S. L. Lawrence. The questions of problem #552,
 including the one with the \$100 prize, are open.
 
@@ -13,7 +13,7 @@ including the one with the \$100 prize, are open.
 $f(n)$ is the least $N$ such that every graph on $N$ vertices contains a 4-cycle or has a vertex
 with $n$ non-neighbours. A vertex with $n$ non-neighbours is a star $K_{1,n}$ in the complement.
 
-1. For every $n \ge 2$, $f(n) \le n + \lceil\sqrt n\,\rceil + 1$.
+1. For every $n \ge 2$, $f(n) \le n + \lceil\sqrt n\thinspace \rceil + 1$.
 2. For every prime power $q$, $f(q^2) = q^2 + q + 1$.
 
 For $q = 2, 3, 4$ this gives $f(4) = 7$, $f(9) = 13$ and $f(16) = 21$, the values in
@@ -36,7 +36,7 @@ theorem Erdos552Parsons.parsons : Erdos552Parsons.statement
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
 for Erdős #552. `SimpleGraph.graphRamsey G H` is the infimum of the $N$ such that every graph
 `C` on `Fin N` contains `G` or has `H` in its complement `Cᶜ`. The infimum of the empty set is
-$0$ in Lean, but the proof shows that $n + \lceil\sqrt n\,\rceil + 1$ is in the set, and part 2
+$0$ in Lean, but the proof shows that $n + \lceil\sqrt n\thinspace \rceil + 1$ is in the set, and part 2
 fixes the value exactly, so the statement has its usual meaning.
 
 ## Background
@@ -48,8 +48,8 @@ Faudree, Rousseau and Schelp (1989), who proved $f(n) \ge n + \sqrt n - 6n^{11/4
 
 Parsons proved the upper bound in this repository and determined $f(q^2)$ and $f(q^2 + 1)$ for
 prime powers $q$. The value at $q^2 + 1$ is not formalized here. Later work extended the exact
-values to other $n$ close to $q^2$. In every known case $f(n)$ is $n + \lceil\sqrt n\,\rceil$ or
-$n + \lceil\sqrt n\,\rceil + 1$, and Zhang, Chen and Cheng asked whether this holds for all
+values to other $n$ close to $q^2$. In every known case $f(n)$ is $n + \lceil\sqrt n\thinspace \rceil$ or
+$n + \lceil\sqrt n\thinspace \rceil + 1$, and Zhang, Chen and Cheng asked whether this holds for all
 $n \ge 2$.
 
 ## The proof
@@ -58,7 +58,7 @@ Write $N$ for the number of vertices. A graph has no $K_{1,n}$ in its complement
 minimum degree is at least $N - n$. It has no 4-cycle exactly when two distinct vertices have at
 most one common neighbour.
 
-1. Upper bound. Let $s = \lceil\sqrt n\,\rceil$ and $N = n + s + 1$, and suppose some graph on
+1. Upper bound. Let $s = \lceil\sqrt n\thinspace \rceil$ and $N = n + s + 1$, and suppose some graph on
    $N$ vertices has no 4-cycle and minimum degree at least $s + 1$. Count the paths of length two
    by their middle vertex and by their ends. This gives
    $N(s + 1)s \le \sum_v d(v)(d(v) - 1) \le N(N - 1)$. Since $n \le s^2$, also
